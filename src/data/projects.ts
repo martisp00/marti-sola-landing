@@ -30,6 +30,16 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: "hotel-bookings-analysis",
+    title: "Análisis de cancelaciones hoteleras",
+    type: "github",
+    description:
+      "Proyecto en grupo para detectar qué reservas de hotel tienen más riesgo de cancelarse y cuánto dinero está en juego. Con una tasa de cancelación del 37,4 % y unos 15 M€ de ingresos en riesgo, un modelo Gradient Boosting (AUC 0,91) anticipa las reservas de alto riesgo y un clustering K-Means identifica cuatro perfiles de cliente para diseñar estrategias de retención. Incluye una presentación ejecutiva con recomendaciones de negocio.",
+    date: "2026",
+    tags: ["Python", "scikit-learn", "K-Means", "Plotly"],
+    url: "https://github.com/martisp00/hotel-bookings-analysis",
+  },
+  {
     id: "open-meteo",
     title: "Weather Analytics Engineering",
     type: "github",
