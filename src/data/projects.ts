@@ -21,6 +21,11 @@ export interface Project {
   embedUrl?: string;
   /** Enlace opcional a la app publicada (muestra un botón "Abrir app"). */
   demoUrl?: string;
+  /**
+   * Opcional. Si el proyecto quedó a medias o no salió bien, pon "inacabado" o "fallido":
+   * aparecerá en la sección pequeña "Inacabados o fallidos" en vez de en la principal.
+   */
+  status?: "inacabado" | "fallido";
 }
 
 export const projects: Project[] = [

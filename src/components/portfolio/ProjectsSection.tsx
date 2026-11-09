@@ -22,7 +22,8 @@ function matches(type: ProjectType, filter: Filter) {
 export function ProjectsSection() {
   const [filter, setFilter] = useState<Filter>("all");
   const [open, setOpen] = useState<Project | null>(null);
-  const visible = projects.filter((p) => matches(p.type, filter));
+  const visible = projects.filter((p) => !p.status && matches(p.type, filter));
+  const sideProjects = projects.filter((p) => p.status);
 
   return (
     <section id="proyectos" className="mx-auto max-w-6xl px-6 py-24 md:px-10">
@@ -85,6 +86,37 @@ export function ProjectsSection() {
         )}
       </div>
 
+      <div className="mt-16 border-t border-dashed pt-6">
+        <p className="eyebrow text-muted-foreground/80">Inacabados o fallidos</p>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Proyectos que quedaron a medias o no salieron como esperaba. También se aprende de ellos.
+        </p>
+        {sideProjects.length > 0 ? (
+          <ul className="mt-4 flex flex-col divide-y rounded-lg border bg-paper/60">
+            {sideProjects.map((p) => {
+              const meta = fileMeta[p.type];
+              const Icon = meta.icon;
+              return (
+                <li key={p.id}>
+                  <button
+                    onClick={() => setOpen(p)}
+                    className="flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    <Icon className={cn("h-4 w-4 shrink-0 opacity-70", meta.text)} aria-hidden />
+                    <span className="min-w-0 flex-1 truncate">{p.title}</span>
+                    <span className="font-mono text-[0.65rem] uppercase tracking-wider">
+                      {p.status} · {p.date}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        ) : (
+          <p className="mt-4 font-mono text-xs text-muted-foreground/70">Aún no hay ninguno aquí.</p>
+        )}
+      </div>
+
       <Dialog open={open !== null} onOpenChange={(o) => !o && setOpen(null)}>
         <DialogContent className="max-w-4xl gap-0 overflow-hidden rounded-2xl border bg-paper p-0">
           {open && <ProjectPreview project={open} />}
@@ -114,7 +146,10 @@ function ProjectPreview({ project }: { project: Project }) {
       <div className="flex flex-col gap-5 p-7">
         <div className="flex items-center gap-2">
           <Icon className={cn("h-4 w-4", meta.text)} aria-hidden />
-          <span className="eyebrow">{meta.label} · {project.date}</span>
+          <span className="eyebrow">
+            {meta.label} · {project.date}
+            {project.status && ` · ${project.status}`}
+          </span>
         </div>
         <DialogTitle className="font-display text-3xl font-normal leading-tight">
           {project.title}
