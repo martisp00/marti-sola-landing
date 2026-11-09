@@ -52,20 +52,20 @@ function Index() {
           </ul>
         </nav>
 
-        <div className="relative mx-auto max-w-6xl px-6 pb-28 pt-20 md:px-10 md:pb-36 md:pt-28">
+        <div className="relative mx-auto max-w-6xl px-6 pb-20 pt-14 md:px-10 md:pb-28 md:pt-20">
           <p className="eyebrow animate-rise">Digital Data Service Graduate</p>
           <h1
-            className="animate-rise mt-6 font-display text-7xl leading-[0.9] tracking-tight md:text-[9rem]"
+            className="animate-rise mt-5 font-display text-5xl leading-[0.95] tracking-tight md:text-7xl"
             style={{ animationDelay: "80ms" }}
           >
             Martí Solà
           </h1>
           <div
-            className="animate-rise mt-10 flex max-w-xl items-start gap-4"
+            className="animate-rise mt-8 flex max-w-xl items-start gap-4"
             style={{ animationDelay: "180ms" }}
           >
-            <span className="mt-4 h-px w-12 shrink-0 bg-accent" />
-            <p className="font-display text-3xl italic leading-snug text-primary md:text-4xl">
+            <span className="mt-3.5 h-px w-12 shrink-0 bg-accent" />
+            <p className="font-display text-2xl italic leading-snug text-primary md:text-3xl">
               “Perfil analítico con visión humana.”
             </p>
           </div>
@@ -93,7 +93,7 @@ function Index() {
               Me muevo entre dos mundos: el de los <em className="text-primary">números</em> y el
               de las <em className="text-accent">personas</em> que hay detrás de ellos.
             </p>
-            <p className="text-lg leading-relaxed text-muted-foreground">
+            <p className="text-justify text-lg leading-relaxed text-muted-foreground hyphens-auto">
               Soy graduado en Administración y Dirección de Empresas y cursé un máster en Big Data
               &amp; Data Science. Esa combinación me permite entender cómo funciona un negocio y,
               al mismo tiempo, tener las herramientas técnicas para medirlo, modelarlo y mejorarlo.
@@ -114,7 +114,7 @@ function Index() {
             03 — Contacto
           </p>
           <h2 className="mt-4 max-w-3xl font-display text-5xl leading-tight md:text-7xl">
-            ¿Hablamos de <em className="text-accent">datos</em>?
+            Contáctame a través de<span className="text-accent">…</span>
           </h2>
           <div className="mt-14 grid gap-4 sm:grid-cols-2">
             <ContactLink href={LINKEDIN_URL} label="LinkedIn" handle="Martí Solà" icon={Linkedin} />
