@@ -23,6 +23,16 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: "open-meteo",
+    title: "Weather Analytics Engineering",
+    type: "github",
+    description:
+      "Proyecto en grupo de Analytics Engineering: pipeline completo que extrae datos de meteorología y calidad del aire de ocho ciudades europeas desde la API de Open-Meteo, los modela con dbt sobre DuckDB (staging, intermediate y marts, con tests y control de frescura) y los presenta en un dashboard de Streamlit. Responde a qué ciudades son mejores para vivir combinando confort y calidad del aire.",
+    date: "2026",
+    tags: ["Python", "dbt", "DuckDB", "Streamlit"],
+    url: "https://github.com/martisp00/open-meteo",
+  },
+  {
     id: "churn-prediction",
     title: "Predicción de churn de clientes",
     type: "github",
