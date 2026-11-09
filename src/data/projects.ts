@@ -19,6 +19,8 @@ export interface Project {
   tags: string[];
   url: string;
   embedUrl?: string;
+  /** Enlace opcional a la app publicada (muestra un botón "Abrir app"). */
+  demoUrl?: string;
 }
 
 export const projects: Project[] = [
@@ -41,5 +43,6 @@ export const projects: Project[] = [
     date: "2026",
     tags: ["Python", "Streamlit", "Pandas", "Plotly", "API"],
     url: "https://github.com/martisp00/pokemon-combat-simulator",
+    demoUrl: "https://pokemon-combat-simulator-group-3.streamlit.app/",
   },
 ];

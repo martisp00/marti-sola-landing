@@ -129,15 +129,28 @@ function ProjectPreview({ project }: { project: Project }) {
             </span>
           ))}
         </div>
-        <a
-          href={project.url}
-          target="_blank"
-          rel="noreferrer"
-          className="mt-auto inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-        >
-          {project.type === "github" ? "Ver en GitHub" : "Abrir documento"}
-          <ArrowUpRight className="h-4 w-4" />
-        </a>
+        <div className="mt-auto flex flex-col gap-2">
+          {project.demoUrl && (
+            <a
+              href={project.demoUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent/90"
+            >
+              Abrir app
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
+          )}
+          <a
+            href={project.url}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+          >
+            {project.type === "github" ? "Ver en GitHub" : "Abrir documento"}
+            <ArrowUpRight className="h-4 w-4" />
+          </a>
+        </div>
       </div>
     </div>
   );
