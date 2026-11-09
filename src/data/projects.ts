@@ -32,4 +32,14 @@ export const projects: Project[] = [
     tags: ["Python", "dbt", "DuckDB", "Streamlit"],
     url: "https://github.com/martisp00/open-meteo",
   },
+  {
+    id: "pokemon-combat-simulator",
+    title: "Pokémon Combat Simulator",
+    type: "github",
+    description:
+      "Proyecto en grupo de Python para el IE MBADS: app en Streamlit que simula combates Pokémon con datos en directo de la PokeAPI. Permite elegir dos Pokémon y sus movimientos, comparar estadísticas con gráficos interactivos y seguir el combate y la vida en cada turno, teniendo en cuenta la efectividad de tipos. Me encargué del diseño del dashboard: selección de Pokémon, sprites, selección de movimientos y maquetación.",
+    date: "2026",
+    tags: ["Python", "Streamlit", "Pandas", "Plotly", "API"],
+    url: "https://github.com/martisp00/pokemon-combat-simulator",
+  },
 ];
