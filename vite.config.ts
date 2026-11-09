@@ -15,4 +15,11 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  vite: {
+    // Pre-bundle deps used by the landing page so Vite doesn't re-optimize mid-session,
+    // which leaves the browser with two React copies ("reading 'useRef'" of null).
+    optimizeDeps: {
+      include: ["@radix-ui/react-dialog", "clsx", "lucide-react", "tailwind-merge"],
+    },
+  },
 });
