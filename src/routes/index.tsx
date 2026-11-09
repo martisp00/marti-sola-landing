@@ -3,8 +3,8 @@ import { ArrowUpRight, Github, Linkedin } from "lucide-react";
 import { ProjectsSection } from "@/components/portfolio/ProjectsSection";
 
 // Cambia aquí tus enlaces de contacto.
-const LINKEDIN_URL = "https://www.linkedin.com/in/";
-const GITHUB_URL = "https://github.com/";
+const LINKEDIN_URL = "https://www.linkedin.com/in/martisolap/";
+const GITHUB_URL = "https://github.com/martisp00";
 
 export const Route = createFileRoute("/")({
   head: () => ({
