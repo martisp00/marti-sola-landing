@@ -78,6 +78,11 @@ export function ProjectsSection() {
             </button>
           );
         })}
+        {visible.length === 0 && (
+          <p className="col-span-full rounded-xl border border-dashed px-6 py-12 text-center text-muted-foreground">
+            Próximamente.
+          </p>
+        )}
       </div>
 
       <Dialog open={open !== null} onOpenChange={(o) => !o && setOpen(null)}>
