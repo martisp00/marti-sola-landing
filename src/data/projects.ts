@@ -50,4 +50,26 @@ export const projects: Project[] = [
     url: "https://github.com/martisp00/pokemon-combat-simulator",
     demoUrl: "https://pokemon-combat-simulator-group-3.streamlit.app/",
   },
+  {
+    id: "realtimes-sbt",
+    title: "Subtítulos en tiempo real para streams",
+    type: "github",
+    description:
+      "Prototipo de subtítulos en directo para streams de Twitch, Kick y YouTube. Una app en Python captura el audio y lo transcribe con Whisper cada segundo, un servidor en Node.js reenvía el texto por WebSockets y una extensión de navegador lo muestra encima del vídeo.",
+    date: "2026",
+    tags: ["Python", "Whisper", "WebSockets", "JavaScript"],
+    url: "https://github.com/martisp00/realtimes-sbt",
+    status: "inacabado",
+  },
+  {
+    id: "sportbar-app",
+    title: "Sportbar App",
+    type: "github",
+    description:
+      "Aplicación web para encontrar bares donde ver eventos deportivos. Incluye un mapa interactivo con filtros, una página por bar y un panel para que cada bar gestione su información y publique sus eventos.",
+    date: "2026",
+    tags: ["Next.js", "TypeScript", "Supabase", "Leaflet"],
+    url: "https://github.com/martisp00/sportbar-app",
+    status: "inacabado",
+  },
 ];
