@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Portfolio projects live in `src/data/projects.ts` as a static list; the UI renders from it so new items need no component changes.
+- Project thumbnails are drawn with CSS per file type (`FileThumbnail`), with an optional `embedUrl` iframe in the preview dialog, so no image assets are required per project.
