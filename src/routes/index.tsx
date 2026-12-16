@@ -72,60 +72,65 @@ function Index() {
         </div>
       </header>
 
-      {/* Sobre mí */}
-      <section id="sobre-mi" className="border-y bg-paper">
-        <div className="mx-auto grid max-w-6xl gap-10 px-6 py-24 md:grid-cols-[1fr_2fr] md:px-10">
-          <div>
-            <p className="eyebrow">01 — Sobre mí</p>
-            <dl className="mt-8 space-y-5 font-mono text-sm">
-              <div>
-                <dt className="text-muted-foreground">Grado</dt>
-                <dd>Administración y Dirección de Empresas</dd>
-              </div>
-              <div>
-                <dt className="text-muted-foreground">Máster</dt>
-                <dd>Big Data &amp; Data Science</dd>
-              </div>
-            </dl>
+      <main>
+        {/* Sobre mí */}
+        <section id="sobre-mi" className="border-y bg-paper">
+          <div className="mx-auto grid max-w-6xl gap-10 px-6 py-24 md:grid-cols-[1fr_2fr] md:px-10">
+            <div>
+              <h2 className="eyebrow">01 — Sobre mí</h2>
+              <dl className="mt-8 space-y-5 font-mono text-sm">
+                <div>
+                  <dt className="text-muted-foreground">Grado</dt>
+                  <dd>Administración y Dirección de Empresas</dd>
+                </div>
+                <div>
+                  <dt className="text-muted-foreground">Máster</dt>
+                  <dd>Big Data &amp; Data Science</dd>
+                </div>
+              </dl>
+            </div>
+            <div className="space-y-6">
+              <p className="font-display text-3xl leading-snug md:text-4xl">
+                Me muevo entre dos mundos: el de los <em className="text-primary">números</em> y el
+                de las <em className="text-accent">personas</em> que hay detrás de ellos.
+              </p>
+              <p className="text-justify text-lg leading-relaxed text-muted-foreground hyphens-auto">
+                Soy graduado en Administración y Dirección de Empresas y cursé un máster en Big Data
+                &amp; Data Science. Esa combinación me permite entender cómo funciona un negocio y,
+                al mismo tiempo, tener las herramientas técnicas para medirlo, modelarlo y mejorarlo.
+                Me interesa transformar datos en decisiones claras: limpiar, analizar y construir
+                modelos, pero sobre todo saber contar qué significan y por qué importan. Creo que el
+                mejor análisis es el que cualquier persona del equipo puede entender y usar.
+              </p>
+            </div>
           </div>
-          <div className="space-y-6">
-            <p className="font-display text-3xl leading-snug md:text-4xl">
-              Me muevo entre dos mundos: el de los <em className="text-primary">números</em> y el
-              de las <em className="text-accent">personas</em> que hay detrás de ellos.
-            </p>
-            <p className="text-justify text-lg leading-relaxed text-muted-foreground hyphens-auto">
-              Soy graduado en Administración y Dirección de Empresas y cursé un máster en Big Data
-              &amp; Data Science. Esa combinación me permite entender cómo funciona un negocio y,
-              al mismo tiempo, tener las herramientas técnicas para medirlo, modelarlo y mejorarlo.
-              Me interesa transformar datos en decisiones claras: limpiar, analizar y construir
-              modelos, pero sobre todo saber contar qué significan y por qué importan. Creo que el
-              mejor análisis es el que cualquier persona del equipo puede entender y usar.
-            </p>
-          </div>
-        </div>
-      </section>
+        </section>
 
-      <ProjectsSection />
+        <ProjectsSection />
 
-      {/* Contacto */}
-      <section id="contacto" className="bg-ink text-ink-foreground">
-        <div className="mx-auto max-w-6xl px-6 py-24 md:px-10">
-          <p className="font-mono text-xs uppercase tracking-[0.14em] text-ink-foreground/60">
-            03 — Contacto
-          </p>
-          <h2 className="mt-4 max-w-3xl font-display text-5xl leading-tight md:text-7xl">
-            Contáctame a través de<span className="text-accent">…</span>
-          </h2>
-          <div className="mt-14 grid gap-4 sm:grid-cols-2">
-            <ContactLink href={LINKEDIN_URL} label="LinkedIn" handle="Martí Solà" icon={Linkedin} />
-            <ContactLink href={GITHUB_URL} label="GitHub" handle="Repositorios y código" icon={Github} />
+        {/* Contacto */}
+        <section id="contacto" className="bg-ink text-ink-foreground">
+          <div className="mx-auto max-w-6xl px-6 py-24 md:px-10">
+            <p className="font-mono text-xs uppercase tracking-[0.14em] text-ink-foreground/60">
+              03 — Contacto
+            </p>
+            <h2 className="mt-4 max-w-3xl font-display text-5xl leading-tight md:text-7xl">
+              Contáctame a través de<span className="text-accent">…</span>
+            </h2>
+            <div className="mt-14 grid gap-4 sm:grid-cols-2">
+              <ContactLink href={LINKEDIN_URL} label="LinkedIn" handle="Martí Solà" icon={Linkedin} />
+              <ContactLink href={GITHUB_URL} label="GitHub" handle="Repositorios y código" icon={Github} />
+            </div>
           </div>
-        </div>
-        <footer className="mx-auto flex max-w-6xl justify-between border-t border-ink-foreground/15 px-6 py-6 font-mono text-xs text-ink-foreground/50 md:px-10">
+        </section>
+      </main>
+
+      <footer className="bg-ink text-ink-foreground">
+        <div className="mx-auto flex max-w-6xl justify-between border-t border-ink-foreground/15 px-6 py-6 font-mono text-xs text-ink-foreground/50 md:px-10">
           <span>© {new Date().getFullYear()} Martí Solà</span>
           <span>Data · Negocio · Personas</span>
-        </footer>
-      </section>
+        </div>
+      </footer>
     </div>
   );
 }

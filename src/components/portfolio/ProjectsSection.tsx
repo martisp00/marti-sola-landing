@@ -59,24 +59,30 @@ export function ProjectsSection() {
           const meta = fileMeta[p.type];
           const Icon = meta.icon;
           return (
-            <button
+            <article
               key={p.id}
-              onClick={() => setOpen(p)}
-              className="group flex flex-col overflow-hidden rounded-xl border bg-paper text-left shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="group relative flex flex-col overflow-hidden rounded-xl border bg-paper text-left shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lift"
             >
+              <button
+                type="button"
+                onClick={() => setOpen(p)}
+                className="absolute inset-0 z-10 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <span className="sr-only">Abrir {p.title}</span>
+              </button>
               <div className="h-44 border-b">
                 <FileThumbnail project={p} />
               </div>
               <div className="flex items-center gap-3 px-4 py-3.5">
                 <Icon className={cn("h-5 w-5 shrink-0", meta.text)} aria-hidden />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-medium">{p.title}</p>
+                  <h3 className="truncate text-sm font-medium">{p.title}</h3>
                   <p className="font-mono text-[0.68rem] text-muted-foreground">
                     {meta.label} · {p.date}
                   </p>
                 </div>
               </div>
-            </button>
+            </article>
           );
         })}
         {visible.length === 0 && (
@@ -97,17 +103,21 @@ export function ProjectsSection() {
               const meta = fileMeta[p.type];
               const Icon = meta.icon;
               return (
-                <li key={p.id}>
+                <li key={p.id} className="group relative">
                   <button
+                    type="button"
                     onClick={() => setOpen(p)}
-                    className="flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="absolute inset-0 z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
+                    <span className="sr-only">Abrir {p.title}</span>
+                  </button>
+                  <div className="flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm text-muted-foreground transition-colors group-hover:bg-muted group-hover:text-foreground">
                     <Icon className={cn("h-4 w-4 shrink-0 opacity-70", meta.text)} aria-hidden />
-                    <span className="min-w-0 flex-1 truncate">{p.title}</span>
+                    <h3 className="min-w-0 flex-1 truncate font-normal">{p.title}</h3>
                     <span className="font-mono text-[0.65rem] uppercase tracking-wider">
                       {p.status} · {p.date}
                     </span>
-                  </button>
+                  </div>
                 </li>
               );
             })}
@@ -151,8 +161,8 @@ function ProjectPreview({ project }: { project: Project }) {
             {project.status && ` · ${project.status}`}
           </span>
         </div>
-        <DialogTitle className="font-display text-3xl font-normal leading-tight">
-          {project.title}
+        <DialogTitle asChild className="font-display text-3xl font-normal leading-tight">
+          <h3>{project.title}</h3>
         </DialogTitle>
         <DialogDescription className="text-base leading-relaxed text-muted-foreground">
           {project.description}
