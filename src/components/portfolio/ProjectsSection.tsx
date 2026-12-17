@@ -76,12 +76,19 @@ export function ProjectsSection() {
               <div className="flex items-center gap-3 px-4 py-3.5">
                 <Icon className={cn("h-5 w-5 shrink-0", meta.text)} aria-hidden />
                 <div className="min-w-0 flex-1">
-                  <h3 className="truncate text-sm font-medium">{p.title}</h3>
-                  <p className="font-mono text-[0.68rem] text-muted-foreground">
-                    {meta.label} · {p.date}
-                  </p>
+                  <h3 className="text-sm font-medium">{p.title}</h3>
                 </div>
               </div>
+              <a
+                href={p.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Ver proyecto: ${p.title}`}
+                className="relative z-20 mx-4 mb-4 mt-auto inline-flex items-center justify-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              >
+                Ver proyecto
+                <ArrowUpRight className="h-4 w-4" aria-hidden />
+              </a>
             </article>
           );
         })}
